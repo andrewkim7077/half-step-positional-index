@@ -27,9 +27,15 @@ The project contributes the half-step coordinate presentation, a visual ruler, w
 
 The half-step ruler adds a visual and numerical representation to existing combinatorics materials. Learners can count distinct pairs directly, check the result against a triangular sum, and use the ruler to see why both methods agree. With eight objects, the ruler gives $P(8)=3.5$, so there are 28 pairs. Learners can verify the result by adding the seven successive pair counts from 1 through 7. The [practice paper](practice-half-step-positional-index-v4.pdf), [worksheet and answer key](worksheet-half-step-ruler-v2.pdf), and [presentation slides](presentation-half-step-positional-index.pptx) support classroom instruction, self-study, and mental arithmetic practice.
 
+### Three ways to use the framework
+
+- **Practice mental arithmetic.** Find the middle index and multiply by the item count. In a single round-robin with nine teams, the indices run from 0 through 8, their midpoint is 4, and the tournament has 36 matches. The classroom study kit supports testing whether this presentation improves speed or accuracy.
+- **Connect mathematics and programming.** Labeling items from 0 through $x-1$ gives the same zero-based positions used in many programming contexts. The ruler shows their average, and the grid shows how each row contributes to the count.
+- **Explain fixed-width overflow.** The C example shows why dividing the even factor before multiplying matters when the final pair count fits but the original product does not. In C, signed overflow is undefined behavior. In Java, ordinary signed `int` arithmetic wraps.
+
 ### Classroom resources
 
-- [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Change the item count and compare the strict upper triangle, the triangle including the diagonal, and the full grid.
+- [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Move the slider from 1 to 15 to see labeled half-step marks, the position sum, and the corresponding grid. Compare the strict upper triangle, the triangle including the diagonal, and the full grid.
 - [Instructor guide](INSTRUCTOR-GUIDE.md). Walk through common counting misconceptions and suggested KCSE, IGCSE, and AP Computer Science A classroom placements.
 - [Classroom study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
 

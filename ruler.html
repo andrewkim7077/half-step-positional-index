@@ -9,7 +9,10 @@
   fieldset { margin: 1rem 0; border: 1px solid #7c8ca3; border-radius: .5rem; }
   fieldset label { display: block; margin: .35rem; }
   input[type=range] { width: min(100%, 24rem); }
-  #ruler { position: relative; border-top: 3px solid #344660; margin: 2.5rem .5rem 1.5rem; display: flex; justify-content: space-between; }
+  #ruler { position: relative; border-top: 3px solid #344660; margin: 2.5rem .75rem 2.5rem; }
+  .tick { position: absolute; top: 0; height: .7rem; border-left: 2px solid #526681; }
+  .tick.half { height: .4rem; }
+  .tick span { position: absolute; top: .65rem; transform: translateX(-50%); font-size: .8rem; }
   #ruler[hidden] { display: none; }
   #marker { position: absolute; top: -1.25rem; transform: translateX(-50%); color: #055a54; }
   #grid { display: grid; gap: 3px; width: min(100%, 32rem); }
@@ -21,7 +24,7 @@
   <h1>Half-Step Ruler Explorer</h1>
   <p>Each square is one ordered pair. Read the first item by row and the second by column, starting from the top left. Dashed squares mark repeated items.</p>
   <label for="items">Number of items <output id="n" for="items">4</output></label><br>
-  <input id="items" type="range" min="1" max="12" value="4">
+  <input id="items" type="range" min="1" max="15" value="4">
   <fieldset>
     <legend>Which pairs count?</legend>
     <label><input type="radio" name="mode" value="distinct" checked> Unordered, distinct items</label>
@@ -30,7 +33,8 @@
   </fieldset>
   <p id="summary" role="status"></p>
   <div id="ruler-label"></div>
-  <div id="ruler" aria-hidden="true"><strong id="marker">▼</strong><span>0</span><span>4</span><span>8</span><span>12</span></div>
+  <div id="ruler" aria-hidden="true"><strong id="marker">▼</strong></div>
+  <p id="position-sum"></p>
   <div id="grid" aria-hidden="true"></div>
   <noscript>Enable JavaScript to use the interactive ruler.</noscript>
 </main>
@@ -41,6 +45,20 @@
   const marker = document.querySelector('#marker');
   const ruler = document.querySelector('#ruler');
   const rulerLabel = document.querySelector('#ruler-label');
+  const positionSum = document.querySelector('#position-sum');
+  // Include the largest inclusive coordinate on the shared ruler.
+  const scaleMax = (Number(items.max) + 1) / 2;
+  for (let halfStep = 0; halfStep <= 2 * scaleMax; halfStep += 1) {
+    const tick = document.createElement('div');
+    tick.className = halfStep % 2 === 0 ? 'tick' : 'tick half';
+    tick.style.left = (50 * halfStep / scaleMax) + '%';
+    if (halfStep % 2 === 0) {
+      const label = document.createElement('span');
+      label.textContent = halfStep / 2;
+      tick.append(label);
+    }
+    ruler.append(tick);
+  }
 
   function render() {
     const n = Number(items.value);
@@ -56,7 +74,14 @@
         (inclusive ? 'The upper triangle and diagonal count.' : 'Only the strict upper triangle counts.');
     ruler.hidden = ordered;
     rulerLabel.textContent = ordered ? '' : 'Half-step coordinate: ' + coordinate;
-    marker.style.left = (100 * coordinate / 12) + '%';
+    marker.style.left = (100 * coordinate / scaleMax) + '%';
+    const first = inclusive ? 1 : 0;
+    const last = first + n - 1;
+    const terms = n <= 7
+      ? Array.from({ length: n }, (_, i) => first + i).join(' + ')
+      : first + ' + ' + (first + 1) + ' + … + ' + last;
+    positionSum.hidden = ordered;
+    positionSum.textContent = ordered ? '' : 'Position sum: ' + terms + ' = ' + count;
     grid.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
     const cells = document.createDocumentFragment();
     for (let row = 0; row < n; row += 1) {
