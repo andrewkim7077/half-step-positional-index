@@ -63,6 +63,33 @@ def condensed_pair_index(n: int, i: int, j: int) -> int:
     return pairwise_count_safe(n) - pairwise_count_safe(n - i) + j - i - 1
 
 
+
+def pair_to_condensed_index(i: int, j: int, n: int) -> int:
+    """Map a zero-based pair to SciPy condensed order using pair-first arguments."""
+    return condensed_pair_index(n, i, j)
+
+
+def condensed_index_to_pair(k: int, n: int) -> tuple[int, int]:
+    """Invert a SciPy condensed offset using exact integer arithmetic.
+
+    Require n >= 2 and 0 <= k < C(n, 2). Return the unique pair i < j.
+    """
+    k, n = index(k), index(n)
+    if n < 2:
+        raise ValueError("n must be at least 2")
+    total = pairwise_count_safe(n)
+    if not 0 <= k < total:
+        raise ValueError("expected 0 <= k < C(n, 2)")
+
+    # Count backwards from the final cell. The remaining triangular row
+    # lengths are 1, 2, ..., n - 1. Integer square root finds its row length.
+    remaining = total - 1 - k
+    row_length = (1 + math.isqrt(1 + 8 * remaining)) // 2
+    i = n - 1 - row_length
+    row_start = total - pairwise_count_safe(n - i)
+    return i, i + 1 + k - row_start
+
+
 if __name__ == "__main__":
     print("Half-Step Positional Index Reference Table (x = 1..15)")
     print("Author: ANDREW NGAO KIMENYE (Independent Researcher — Kenya)\n")

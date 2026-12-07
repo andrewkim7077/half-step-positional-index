@@ -19,7 +19,7 @@ where $T_{x-1}$ is the sum of the integers from $1$ through $x-1$. For example, 
 
 The framework applies wherever distinct unordered pairs are counted, such as when enumerating pairwise comparisons or counting possible edges in an undirected network. The formulation makes the role of parity explicit for mental calculation and fixed-width integer arithmetic. The half-step ruler also provides a visual representation for instruction. The addendum extends the coordinate notation to higher-order combinations and inclusive triangular sums.
 
-## Original contribution and prior work
+## Original contribution and computational framework
 
 The project’s independent contribution is a framework that combines zero-indexed notation, a visual teaching model, and reproducible computing examples. The underlying identities for unordered pairs and triangular sums are classical. [NIST DLMF §26.3](https://dlmf.nist.gov/26.3) · [MathWorld: Triangular Number](https://mathworld.wolfram.com/TriangularNumber.html)
 
@@ -68,7 +68,7 @@ For example, with signed 32-bit integers and $x=65{,}536$, the direct product $6
 
 ### Reproduce the signed 32-bit boundary
 
-The [C benchmark](pair_count_benchmark.c) uses a condensed-distance workload as a concrete boundary case. At 46,342 items, the direct signed 32-bit product first exceeds the type's limit, although the final count of 1,073,767,311 still fits. At 65,536 items, the pair count still fits. At 65,537, it does not. The program demonstrates these cases without executing an overflowing signed multiplication.
+The [C benchmark](pair_count_benchmark.c) uses a condensed-distance workload as a concrete boundary case. At 46,342 items, the direct signed 32-bit product first exceeds the type's limit, although the final count of 1,073,767,311 still fits. At 65,536 items, the pair count still fits. At 65,537, it does not. This raises the maximum supported input by about 41.4% compared with evaluating the original product in signed 32-bit arithmetic. The checked parity-first path uses 32-bit operands. The benchmark demonstrates both boundaries and separately compares runtime against a widened product.
 
 ```sh
 cc -std=c99 -O2 -Wall -Wextra -Werror pair_count_benchmark.c -o pair_count_benchmark
@@ -79,13 +79,20 @@ The benchmark checks all nonnegative inputs through 65,536 and compares parity h
 
 ### Condensed pair indexing in Python
 
-`condensed_pair_index(n, i, j)` returns a zero-based integer offset in [SciPy condensed order](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html). The input must satisfy `0 <= i < j < n`. Coordinate functions such as `half_step_position` return exact `Fraction` values.
+For a symmetric pairwise calculation on $n$ items, store one entry for each strict upper-triangular cell. Row $i$ has $n-i-1$ entries. Its starting offset is the total pair count minus the pair count for the remaining $n-i$ items. The inverse locates the row using an exact integer square root, then recovers the column. Both operations use Python's arbitrary-precision integers.
+
+`condensed_pair_index(n, i, j)` returns a zero-based integer offset in [SciPy condensed order](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html). The input must satisfy `0 <= i < j < n`. The pair-first spelling is `pair_to_condensed_index(i, j, n)`. Use `condensed_index_to_pair(k, n)` to map any valid packed offset back to its pair. Coordinate functions such as `half_step_position` return exact `Fraction` values.
 
 ```python
-from positional_index import condensed_pair_index, half_step_position
+from positional_index import (
+    condensed_index_to_pair,
+    half_step_position,
+    pair_to_condensed_index,
+)
 
 assert str(half_step_position(4)) == "3/2"
-assert condensed_pair_index(5, 1, 2) == 4
+assert pair_to_condensed_index(1, 2, 5) == 4
+assert condensed_index_to_pair(4, 5) == (1, 2)
 ```
 
 ## Research directions

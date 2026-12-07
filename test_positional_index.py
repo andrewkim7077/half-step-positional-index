@@ -9,6 +9,8 @@ import unittest
 from fractions import Fraction
 from positional_index import (
     condensed_pair_index,
+    condensed_index_to_pair,
+    pair_to_condensed_index,
     half_step_position,
     pairwise_count_safe,
     higher_order_position,
@@ -60,6 +62,25 @@ class TestPositionalIndex(unittest.TestCase):
                 condensed_pair_index(*args)
         with self.assertRaises(TypeError):
             condensed_pair_index(5, 0.5, 2)
+
+    def test_condensed_indices_round_trip(self):
+        for n in range(2, 40):
+            pairs = ((i, j) for i in range(n) for j in range(i + 1, n))
+            for k, (i, j) in enumerate(pairs):
+                self.assertEqual(pair_to_condensed_index(i, j, n), k)
+                self.assertEqual(condensed_index_to_pair(k, n), (i, j))
+
+    def test_inverse_condensed_boundaries(self):
+        n = 10**30
+        for i, j in ((0, 1), (0, n - 1), (1, 2), (n // 2, n // 2 + 1),
+                     (n // 2, n - 1), (n - 2, n - 1)):
+            k = pair_to_condensed_index(i, j, n)
+            self.assertEqual(condensed_index_to_pair(k, n), (i, j))
+        for k, n in ((0, 0), (0, 1), (0, -1), (-1, 5), (10, 5)):
+            with self.subTest(k=k, n=n), self.assertRaises(ValueError):
+                condensed_index_to_pair(k, n)
+        with self.assertRaises(TypeError):
+            condensed_index_to_pair(1.5, 5)
 
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):
