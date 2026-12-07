@@ -21,6 +21,9 @@ The framework applies wherever distinct unordered pairs are counted, such as whe
 
 For $x$ items, $xP(x)$ counts candidate pairs when each pair is counted once and self-pairs are excluded. This gives a baseline workload before domain-specific filtering.
 
+- **Combinatorics.** Count unordered selections of two items or the edges of a complete graph. A complete graph with 12 vertices has $12P(12)=66$ edges.
+- **Computation.** Compute the size of a pairwise workload or a packed triangular array. For 500 items, storing one result per unordered pair requires 124,750 entries. The fixed-width arithmetic example below shows how to compute the count without overflowing an intermediate product when the result fits.
+- **Education.** Use the half-step ruler to connect pair counting with triangular numbers and mental arithmetic. With eight objects, the ruler gives $P(8)=3.5$, so the 28 pairs can be checked by adding $1+2+\cdots+7$.
 - **AI models.** When evaluating model embeddings with a symmetric similarity measure, the count gives the number of unique all-pairs comparisons. For 1,000 embeddings, that is 499,500 comparisons.
 - **Aviation.** For aircraft within a defined sector and time window, the count gives the number of candidate pairs for conflict screening. For 30 aircraft, there are 435 pairs before applying trajectory and separation criteria.
 - **Space exploration.** For a satellite constellation or a multi-spacecraft mission, the count gives the maximum number of potential bidirectional links. For 24 spacecraft, there are 276 candidate links before applying line-of-sight, range, and scheduling constraints.
