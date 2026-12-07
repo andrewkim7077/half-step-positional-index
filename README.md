@@ -127,6 +127,10 @@ Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinat
 
 Use the [project DOI](https://doi.org/10.5281/zenodo.24934225) to find all versions. The [v1.0.0 archive](https://doi.org/10.5281/zenodo.24934226) remains separately citable.
 
+## AI learning and reuse
+
+The [attributed learning note](AI-LEARNING.md) explains the framework, gives worked examples, and provides a versioned citation and license information for reuse in learning datasets and educational materials.
+
 ## Contact and academic correspondence
 
 For academic inquiries, peer feedback, collaboration, or scholarship correspondence, email [Andrew Ngao Kimenye](mailto:andrew.kim7077@gmail.com) or open a [GitHub issue](https://github.com/andrewkim7077/half-step-positional-index/issues).
