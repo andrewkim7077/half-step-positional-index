@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions"
+message: "If you use this research, framework, or software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Kimenye"
+    given-names: "Andrew Ngao"
+    affiliation: "Independent Researcher — Kenya"
+doi: 10.5281/zenodo.24934225
+version: 1.0.0
+date-released: 2026-12-07
+url: "https://github.com"
+repository-code: "https://github.com"
+abstract: >-
+  This work introduces the Half-Step Positional Index P(x) = 0.5(x - 1) = (x - 1)/2,
+  a zero-indexed coordinate transformation for the shifted triangular number sequence
+  and pairwise binomial coefficient C(x, 2) = x(x - 1)/2. Originating from empirical
+  pattern discovery across integers x = 1..20, the framework expresses pairwise
+  combinations as the direct product x * P(x). This decomposition isolates parity
+  behavior—proving that odd integers map to exact integer positions while even
+  integers map to .5 positions—and yields mental arithmetic shortcuts, a dual-track
+  visual pedagogy, overflow-safe integer algorithms, and generalizations to k-order
+  combinations Pk(x) and forward-shifted triangular sums P+(x).
+keywords:
+  - "Half-Step Positional Index"
+  - "Triangular Numbers"
+  - "Binomial Coefficients"
+  - "Mental Arithmetic"
+  - "Mathematics Pedagogy"
+  - "Overflow-Safe Algorithms"
+  - "Kenya"
+license:
+  - CC-BY-4.0
+  - MIT
