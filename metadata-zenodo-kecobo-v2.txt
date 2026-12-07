@@ -1,0 +1,40 @@
+================================================================================
+ARCHIVAL METADATA & COPYRIGHT SUBMISSION PACKAGE
+Author: ANDREW NGAO KIMENYE
+Affiliation & Provenance: Independent Researcher — Kenya
+Date: December 2026
+================================================================================
+
+1. ZENODO / ACADEMIC REPOSITORY METADATA
+--------------------------------------------------------------------------------
+Title:
+The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions
+
+Creator / Author:
+KIMENYE, ANDREW NGAO (Independent Researcher — Kenya)
+
+Resource Type:
+Publication / Preprint & Software Archive
+
+Description / Abstract:
+This work introduces the Half-Step Positional Index P(x) = 0.5(x - 1) = (x - 1)/2, a zero-indexed coordinate transformation for the shifted triangular number sequence and pairwise binomial coefficient C(x, 2) = x(x - 1)/2. Originating from empirical pattern discovery across integers x = 1..20, the framework expresses pairwise combinations as the direct product x * P(x). This decomposition isolates parity behavior—proving that odd integers map to exact integer positions while even integers map to .5 positions—and yields mental arithmetic shortcuts, a dual-track visual pedagogy, overflow-safe integer algorithms, and generalizations to k-order combinations Pk(x) and forward-shifted triangular sums P+(x).
+
+Keywords:
+Half-Step Positional Index; Triangular Numbers; Binomial Coefficients; Mental Arithmetic; Mathematics Pedagogy; Overflow-Safe Algorithms; Kenya; Andrew Ngao Kimenye
+
+License:
+Creative Commons Attribution 4.0 International (CC BY 4.0) for written works; MIT License for source code.
+
+2. KENYA COPYRIGHT BOARD (KECOBO) REGISTRATION CHECKLIST
+--------------------------------------------------------------------------------
+- Applicant Full Name: ANDREW NGAO KIMENYE
+- Nationality / Origin: Kenya
+- Category of Work: Literary Work (Monograph, Applied Manual, Addendum, Student Worksheet) & Computer Program (positional_index.py)
+- Statement of Originality: While the underlying algebraic identity x(x - 1)/2 is in the public domain, the Half-Step Positional Coordinate System P(x), dual-track ruler pedagogy, mental arithmetic protocols, and software implementation are original literary and technical expressions authored solely by ANDREW NGAO KIMENYE.
+- Required Attachments:
+  [x] theory-half-step-positional-index-v4.pdf
+  [x] practice-half-step-positional-index-v4.pdf
+  [x] addendum-higher-order-positional-index.pdf
+  [x] worksheet-half-step-ruler-v2.pdf
+  [x] positional_index.py & test_positional_index.py
+  [x] National ID / Passport Copy & KECOBO Form CR 1
