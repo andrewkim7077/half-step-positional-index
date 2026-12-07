@@ -1,43 +1,52 @@
 # The Half-Step Positional Index
 
-[![DOI](https://zenodo.org)](https://doi.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934226.svg)](https://doi.org/10.5281/zenodo.24934226)
 
-**Author:** ANDREW NGAO KIMENYE (Independent Researcher — Kenya)  
-**License:** CC BY 4.0 (Papers & Pedagogical Materials) / MIT (Python Code)
+**Author:** Andrew Ngao Kimenye (Independent Researcher, Kenya)  
+**License:** CC BY 4.0 (papers and teaching materials) / MIT (Python code)
 
 ## Overview
-The **Half-Step Positional Index** $P(x)$ is a zero-indexed coordinate framework for evaluating pairwise combinations $\binom{x}{2} = \frac{x(x - 1)}{2}$ and shifted triangular numbers $T_{x-1}$:
 
-$$P(x) = 0.5(x - 1) = \frac{x - 1}{2} \quad \Longrightarrow \quad \binom{x}{2} = x \cdot P(x)$$
+The Half-Step Positional Index presents a teaching framework for the standard formula for counting unordered pairs. The half-step ruler assigns each positive integer $x$ a coordinate $P(x) = (x-1)/2$. Its marks start at $0$ for $x=1$ and increase by $0.5$ for each subsequent integer.
 
-By mapping counting numbers $x \ge 1$ onto a coordinate ruler starting at $0$ and incrementing by $+0.5$, this framework reveals direct parity divisibility rules, enables rapid mental calculation, eliminates intermediate integer overflow in software, and extends naturally to higher-order combinations $P_k(x)$ and inclusive triangular sums $P^+(x)$.
+$$
+\binom{x}{2} = xP(x) = \frac{x(x-1)}{2} = T_{x-1},
+$$
 
-## Repository Contents
-1. `theory-half-step-positional-index-v4.pdf` — Formal mathematical monograph, proof, and originality statement.
-2. `practice-half-step-positional-index-v4.pdf` — Mental arithmetic protocols, dual-track ruler pedagogy, and overflow-safe systems design.
-3. `addendum-higher-order-positional-index.pdf` — Generalization to $k$-order indices $P_k(x)$, 3D tetrahedral numbers $P_3(x)$, and forward-shifted sums $P^+(x)$.
-4. `worksheet-half-step-ruler-v2.pdf` — Printable classroom worksheet and instructor answer key.
-5. `presentation-half-step-positional-index.pptx` — Widescreen presentation deck for workshops and academic talks.
-6. `positional_index.py` — Zero-dependency Python implementation using exact rational arithmetic.
-7. `test_positional_index.py` — Automated `unittest` suite verifying parity rules, large integers, and extensions.
-8. `metadata-zenodo-kecobo-v2.txt` — Archival abstract and filing checklist for Zenodo DOI and KECOBO copyright registration.
-9. `LICENSE.txt` — Dual CC BY 4.0 and MIT open-access license.
-10. `PUBLISHING-GUIDE.md` — Step-by-step instructions for GitHub, Zenodo, and KECOBO submission.
+where $T_{x-1}$ is the sum of the integers from $1$ through $x-1$. For example, $x=6$ maps to $P(6)=2.5$, so six people can form $6 \times 2.5 = 15$ distinct pairs.
 
-## Quick Start (Python)
-```bash
+The project uses this ruler to teach the relationship between pair counts and triangular numbers, illustrate how parity determines which factor to halve, and support mental calculation. The addendum extends the coordinate notation to higher-order combinations and inclusive triangular sums.
+
+## Fixed-width integer arithmetic
+
+One of the consecutive integers $x$ and $x-1$ is even. Divide that factor by two before multiplying. For a positive input representable in the chosen integer type, this avoids intermediate overflow when the final pair count fits in that type.
+
+For example, with signed 32-bit integers and $x=65{,}536$, the direct product $65{,}536 \times 65{,}535 = 4{,}294{,}901{,}760$ exceeds the maximum value of $2{,}147{,}483{,}647$. Halving the even factor first gives $32{,}768 \times 65{,}535 = 2{,}147{,}450{,}880$, which fits. If the final count exceeds the type's range, use a wider integer type or checked arithmetic. Python's built-in integers support arbitrary precision.
+
+## Repository contents
+
+- [Theory paper](theory-half-step-positional-index-v4.pdf) — Mathematical framework, proofs, and originality statement.
+- [Practice paper](practice-half-step-positional-index-v4.pdf) — Mental arithmetic methods, ruler-based teaching, and fixed-width arithmetic.
+- [Higher-order addendum](addendum-higher-order-positional-index.pdf) — Higher-order combinations, tetrahedral numbers, and inclusive triangular sums.
+- [Classroom worksheet](worksheet-half-step-ruler-v2.pdf) — Printable exercises and instructor answer key.
+- [Presentation](presentation-half-step-positional-index.pptx) — Slides for workshops and academic talks.
+- [Python implementation](positional_index.py) — Exact rational arithmetic with no external dependencies.
+- [Python tests](test_positional_index.py) — Tests for parity, large integers, and extensions.
+- [Archive metadata and filing checklist](metadata-zenodo-kecobo-v2.txt)
+- [License](LICENSE.txt)
+- [Publishing guide](PUBLISHING-GUIDE.md)
+
+## Quick start (Python)
+
+```sh
 python3 positional_index.py
 python3 -m unittest test_positional_index.py
 ```
 
 ## Citation
->Kimenye, Andrew Ngao. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (v1.0.0). Zenodo. https://doi.org
 
-## Contact & Academic Correspondence
+Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version v1.0.0). Zenodo. [10.5281/zenodo.24934226](https://doi.org/10.5281/zenodo.24934226).
 
-For academic inquiries, peer feedback, collaboration, or scholarship correspondence, please reach out directly or open an issue in this repository:
+## Contact and academic correspondence
 
-* **Author:** Andrew Ngao Kimenye (Independent Researcher — Nairobi, Kenya)
-* **Email:** [andrew.kim7077@gmail.com](mailto:andrew.kim7077@gmail.com)
-* **Zenodo Archive:** [https://doi.org](https://doi.org)
-
+For academic inquiries, peer feedback, collaboration, or scholarship correspondence, email [Andrew Ngao Kimenye](mailto:andrew.kim7077@gmail.com) or open a [GitHub issue](https://github.com/andrewkim7077/half-step-positional-index/issues).
