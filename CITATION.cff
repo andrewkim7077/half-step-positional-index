@@ -7,11 +7,11 @@ authors:
     given-names: "Andrew Ngao"
     affiliation: "Independent Researcher — Kenya"
     email: "andrew.kim7077@gmail.com"
-doi: 10.5281/zenodo.24934225
-version: 1.0.0
+doi: 10.5281/zenodo.24943293
+version: 1.1.0
 date-released: 2026-12-07
-url: "https://github.com"
-repository-code: "https://github.com"
+url: "https://github.com/andrewkim7077/half-step-positional-index/releases/tag/v1.1.0"
+repository-code: "https://github.com/andrewkim7077/half-step-positional-index"
 abstract: >-
   This work introduces the Half-Step Positional Index P(x) = 0.5(x - 1) = (x - 1)/2,
   a zero-indexed coordinate transformation for the shifted triangular number sequence

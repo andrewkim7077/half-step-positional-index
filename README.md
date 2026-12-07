@@ -1,6 +1,6 @@
 # The Half-Step Positional Index
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934226.svg)](https://doi.org/10.5281/zenodo.24934226)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934225.svg)](https://doi.org/10.5281/zenodo.24934225)
 
 **Author:** Andrew Ngao Kimenye (Independent Researcher, Kenya)  
 **License:** CC BY 4.0 (papers and teaching materials) / MIT (code)
@@ -123,7 +123,9 @@ python3 -m unittest test_positional_index.py
 
 ## Citation
 
-Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version v1.0.0). Zenodo. [10.5281/zenodo.24934226](https://doi.org/10.5281/zenodo.24934226).
+Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version 1.1.0). Zenodo. [10.5281/zenodo.24943293](https://doi.org/10.5281/zenodo.24943293).
+
+Use the [project DOI](https://doi.org/10.5281/zenodo.24934225) to find all versions. The [v1.0.0 archive](https://doi.org/10.5281/zenodo.24934226) remains separately citable.
 
 ## Contact and academic correspondence
 
