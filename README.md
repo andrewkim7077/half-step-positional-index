@@ -19,9 +19,14 @@ where $T_{x-1}$ is the sum of the integers from $1$ through $x-1$. For example, 
 
 The framework applies wherever distinct unordered pairs are counted, such as when enumerating pairwise comparisons or counting possible edges in an undirected network. The formulation makes the role of parity explicit for mental calculation and fixed-width integer arithmetic. The half-step ruler also provides a visual representation for instruction. The addendum extends the coordinate notation to higher-order combinations and inclusive triangular sums.
 
-## Contribution and prior work
+## Original contribution and prior work
 
-The project contributes the half-step coordinate presentation, a visual ruler, worked examples, and accompanying software and teaching materials. The underlying pair-count identity and triangular-number sum are classical. The coordinate is the average of the zero-based positions from 0 through one less than the input. Multiplying this average by the number of positions recovers their sum. For the standard results, see [NIST DLMF §26.3](https://dlmf.nist.gov/26.3) and [MathWorld's Triangular Number entry](https://mathworld.wolfram.com/TriangularNumber.html).
+The project’s independent contribution is a framework that combines zero-indexed notation, a visual teaching model, and reproducible computing examples. The underlying identities for unordered pairs and triangular sums are classical. [NIST DLMF §26.3](https://dlmf.nist.gov/26.3) · [MathWorld: Triangular Number](https://mathworld.wolfram.com/TriangularNumber.html)
+
+1. **Half-step coordinate.** The notation $P(x)=(x-1)/2$ gives the arithmetic mean of the positions from $0$ through $x-1$. Multiplying the midpoint by the number of positions recovers their sum, so $xP(x)=T_{x-1}=\binom{x}{2}$. This ties together the number line, triangular sums, and unordered pair counting.
+2. **Half-step ruler.** The ruler starts at $P(1)=0$ and advances by $0.5$ for each additional item. Odd item counts give integer coordinates, and even item counts give half-integers. Learners can find the midpoint, multiply by the item count, and check the result on the [interactive grid](ruler.html).
+3. **Parity-first arithmetic.** The project uses the coordinate formulation to explain the established practice of halving the even factor before multiplication. For nonnegative inputs, the resulting product is the exact pair count. A range check detects when that count cannot be represented. For signed 32-bit integers, $x=65{,}536$ is the largest input whose pair count fits, at $2{,}147{,}450{,}880$. [C99 benchmark and boundary checks](pair_count_benchmark.c)
+4. **Reproducible teaching and verification materials.** The [theory paper](theory-half-step-positional-index-v4.pdf), [worksheets](worksheet-half-step-ruler-v2.pdf), [instructor guide](INSTRUCTOR-GUIDE.md), and [classroom study kit](CLASSROOM-STUDY.md) support instruction and evaluation. The [exact-rational Python reference](positional_index.py), [unit tests](test_positional_index.py), and C99 benchmark make the computational examples reproducible.
 
 ## Educational value
 
