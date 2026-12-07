@@ -41,7 +41,7 @@ The half-step ruler adds a visual and numerical representation to existing combi
 ### Classroom resources
 
 - [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Move the slider from 1 to 15 to see labeled half-step marks, the position sum, and the corresponding grid. Compare the strict upper triangle, the triangle including the diagonal, and the full grid.
-- [Instructor guide](INSTRUCTOR-GUIDE.md). Walk through common counting misconceptions and suggested KCSE, IGCSE, and AP Computer Science A classroom placements.
+- [Instructor guide](INSTRUCTOR-GUIDE.md). Work through common counting misconceptions and find classroom activities for probability and introductory programming.
 - [Classroom study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
 
 ### Extensions of the notation

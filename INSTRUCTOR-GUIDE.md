@@ -16,10 +16,7 @@ Ask whether AB and BA represent the same outcome and whether AA is allowed. For 
 
 As a transfer question, ask students to count ordered pairs of distinct items. Both off-diagonal triangles count, yielding 12. The formula is x(x − 1).
 
-## Suggested curriculum placement
+## Where to use it
 
-- **Cambridge IGCSE Mathematics 0580.** Use the grid as an extension to combined-event sample-space diagrams. The 2025–2027 syllabus distinguishes Core C8.3, which covers combined events with replacement, from Extended E8.3, which also covers events without replacement. [Official syllabus](https://www.cambridgeinternational.org/Images/662466-2025-2027-syllabus.pdf).
-- **KCSE preparation.** Use as enrichment when revising sample spaces, probability, or number patterns. Confirm placement against the syllabus adopted by your school.
-- **AP Computer Science A or introductory discrete mathematics.** Use the grid as an enrichment exercise for nested loops, array traversal, and indexing. Compare visiting every cell with visiting only cells where the row is less than the column.
-
-The curriculum placements describe suggested classroom uses.
+- **Mathematics.** Use the grid when introducing counting, number patterns, or probability. Ask students to explain how order and repetition affect the number of outcomes.
+- **Introductory programming.** Use the grid to practice nested loops and zero-based indexing. Compare visiting every cell with visiting only the cells where the row index is less than the column index.
