@@ -6,6 +6,7 @@ License: MIT License
 
 from fractions import Fraction
 import math
+from operator import index
 
 
 def half_step_position(x: int) -> Fraction:
@@ -47,6 +48,19 @@ def inclusive_triangular_sum(x: int) -> int:
     if x % 2 == 1:
         return x * ((x + 1) // 2)
     return (x // 2) * (x + 1)
+
+
+
+def condensed_pair_index(n: int, i: int, j: int) -> int:
+    """Return the zero-based SciPy pdist offset for a pair with 0 <= i < j < n.
+
+    For five items, (0, 1), (1, 2), and (3, 4) map to 0, 4, and 9.
+    Indices must be integers. Reversed pairs and diagonal entries are invalid.
+    """
+    n, i, j = index(n), index(i), index(j)
+    if not 0 <= i < j < n:
+        raise ValueError("expected 0 <= i < j < n")
+    return pairwise_count_safe(n) - pairwise_count_safe(n - i) + j - i - 1
 
 
 if __name__ == "__main__":

@@ -3,9 +3,11 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934226.svg)](https://doi.org/10.5281/zenodo.24934226)
 
 **Author:** Andrew Ngao Kimenye (Independent Researcher, Kenya)  
-**License:** CC BY 4.0 (papers and teaching materials) / MIT (Python code)
+**License:** CC BY 4.0 (papers and teaching materials) / MIT (code)
 
 ## Overview
+
+This open educational resource documents a half-step notation for classical pair counting and includes a reproducible note on fixed-width arithmetic.
 
 The Half-Step Positional Index is a zero-indexed coordinate framework for representing pairwise combinations and shifted triangular numbers. It connects three views of the same count: choosing two distinct items, summing consecutive integers, and multiplying an input by its half-step coordinate. The half-step ruler assigns each positive integer $x$ a coordinate $P(x) = (x-1)/2$. Its marks start at $0$ for $x=1$ and increase by $0.5$ for each subsequent integer.
 
@@ -25,6 +27,18 @@ The project contributes the half-step coordinate presentation, a visual ruler, w
 
 The half-step ruler adds a visual and numerical representation to existing combinatorics materials. Learners can count distinct pairs directly, check the result against a triangular sum, and use the ruler to see why both methods agree. With eight objects, the ruler gives $P(8)=3.5$, so there are 28 pairs. Learners can verify the result by adding the seven successive pair counts from 1 through 7. The [practice paper](practice-half-step-positional-index-v4.pdf), [worksheet and answer key](worksheet-half-step-ruler-v2.pdf), and [presentation slides](presentation-half-step-positional-index.pptx) support classroom instruction, self-study, and mental arithmetic practice.
 
+### Classroom resources
+
+- [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Change the item count and compare the strict upper triangle, the triangle including the diagonal, and the full grid.
+- [Instructor guide](INSTRUCTOR-GUIDE.md). Walk through common counting misconceptions and suggested KCSE, IGCSE, and AP Computer Science A classroom placements.
+- [Classroom study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
+
+### Extensions of the notation
+
+Allowing repetition adds one diagonal cell per item. The inclusive coordinate increases from $P(x)$ to $P(x)+1=(x+1)/2$, the average of the integers from 1 through $x$. The count increases by $x$.
+
+For triples, the [higher-order addendum](addendum-higher-order-positional-index.pdf) relates the tetrahedral count to stacked triangular layers. In the factorization $xP(x)(x-2)/3$, the last factor may involve thirds, so the pair ruler alone does not provide the same half-step mental shortcut. General binomial coefficients require their own fixed-width overflow analysis.
+
 ## Established uses of pair counting
 
 For $x$ items, $xP(x)$ counts candidate pairs when each pair is counted once and self-pairs are excluded. This gives an exact count for the complete set and an upper bound for the number of distinct pairs remaining after filtering. The examples below show how established combinatorics and complete-graph counting apply to existing computing and industry workflows. The numbers are worked examples. Model quality, aircraft separation, and spacecraft link feasibility depend on domain-specific analyses.
@@ -43,49 +57,29 @@ For example, with signed 32-bit integers and $x=65{,}536$, the direct product $6
 
 ### Reproduce the signed 32-bit boundary
 
-Save this example as pair_count_i32.c, then run the two commands below. The function expects a valid output pointer and reports failure for a negative input or an unrepresentable result.
-
-```c
-#include <assert.h>
-#include <stdint.h>
-#include <stdbool.h>
-
-static bool pair_count_i32(int32_t n, int32_t *out)
-{
-    if (n < 0) return false;
-    if (n < 2) {
-        *out = 0;
-        return true;
-    }
-
-    int32_t a = n, b = n - 1;
-    if (a % 2 == 0) a /= 2;
-    else b /= 2;
-
-    if (a > INT32_MAX / b) return false;
-    *out = a * b;
-    return true;
-}
-
-int main(void)
-{
-    int32_t count;
-    assert(!pair_count_i32(-1, &count));
-    assert(pair_count_i32(0, &count) && count == 0);
-    assert(pair_count_i32(1, &count) && count == 0);
-    assert(pair_count_i32(65536, &count) && count == 2147450880);
-    assert(!pair_count_i32(65537, &count));
-}
-```
+The [C benchmark](pair_count_benchmark.c) uses a condensed-distance workload as a concrete boundary case. At 46,342 items, the direct signed 32-bit product first exceeds the type's limit, although the final count of 1,073,767,311 still fits. At 65,536 items, the pair count still fits. At 65,537, it does not. The program demonstrates these cases without executing an overflowing signed multiplication.
 
 ```sh
-cc -std=c99 -Wall -Wextra -Werror pair_count_i32.c -o pair_count_i32
-./pair_count_i32
+cc -std=c99 -O2 -Wall -Wextra -Werror pair_count_benchmark.c -o pair_count_benchmark
+./pair_count_benchmark
+```
+
+The benchmark checks all nonnegative inputs through 65,536 and compares parity halving with a widened 64-bit product on the same timed inputs. Its checksum helps confirm both methods did the same work. Timings depend on the compiler, optimization flags, and machine. Run repeatedly and record those details when comparing results.
+
+### Condensed pair indexing in Python
+
+`condensed_pair_index(n, i, j)` returns a zero-based integer offset in [SciPy condensed order](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html). The input must satisfy `0 <= i < j < n`. Coordinate functions such as `half_step_position` return exact `Fraction` values.
+
+```python
+from positional_index import condensed_pair_index, half_step_position
+
+assert str(half_step_position(4)) == "3/2"
+assert condensed_pair_index(5, 1, 2) == 4
 ```
 
 ## Research directions
 
-- **Learning outcomes.** Compare the ruler with standard triangular-number and pair-counting explanations using the same exercises. Report learner accuracy, completion time, and common errors.
+- **Learning outcomes.** Start with the [classroom comparison kit](CLASSROOM-STUDY.md) and report learner accuracy, completion time, and common errors.
 - **Higher-order computation.** Evaluate a checked fixed-width algorithm for general binomial coefficients. A useful comparison would include a proof of correctness and benchmarks against an established multiplicative method, with cases near the representable limits.
 - **Applied evaluation.** In a specific workflow, report the candidate count, the count after filtering, and the cost of the screening or comparison stage. This would show how well the pair count predicts actual workload.
 

@@ -8,6 +8,7 @@ import math
 import unittest
 from fractions import Fraction
 from positional_index import (
+    condensed_pair_index,
     half_step_position,
     pairwise_count_safe,
     higher_order_position,
@@ -48,6 +49,17 @@ class TestPositionalIndex(unittest.TestCase):
         for x in range(1, 50):
             self.assertEqual(inclusive_triangular_sum(x), x * (x + 1) // 2)
             self.assertEqual(x * forward_half_step_position(x), x * (x + 1) // 2)
+
+    def test_condensed_pair_index(self):
+        for n in range(2, 15):
+            pairs = ((i, j) for i in range(n) for j in range(i + 1, n))
+            for offset, (i, j) in enumerate(pairs):
+                self.assertEqual(condensed_pair_index(n, i, j), offset)
+        for args in ((0, 0, 1), (5, -1, 1), (5, 1, 1), (5, 3, 1), (5, 1, 5)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                condensed_pair_index(*args)
+        with self.assertRaises(TypeError):
+            condensed_pair_index(5, 0.5, 2)
 
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):

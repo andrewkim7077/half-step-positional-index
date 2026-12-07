@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-Step Ruler Explorer</title>
+<style>
+  body { max-width: 48rem; margin: 3rem auto; padding: 0 1rem; font: 1.1rem/1.5 system-ui; color: #17243a; background: #f5f8fc; }
+  h1 { letter-spacing: -.035em; }
+  fieldset { margin: 1rem 0; border: 1px solid #7c8ca3; border-radius: .5rem; }
+  fieldset label { display: block; margin: .35rem; }
+  input[type=range] { width: min(100%, 24rem); }
+  #ruler { position: relative; border-top: 3px solid #344660; margin: 2.5rem .5rem 1.5rem; display: flex; justify-content: space-between; }
+  #ruler[hidden] { display: none; }
+  #marker { position: absolute; top: -1.25rem; transform: translateX(-50%); color: #055a54; }
+  #grid { display: grid; gap: 3px; width: min(100%, 32rem); }
+  #grid span { aspect-ratio: 1; border: 1px solid #a0adc0; background: #e1e8f2; }
+  #grid .counted { background: #08756a; border-color: #064b45; }
+  #grid .diagonal { outline: 1px dashed #17243a; outline-offset: -3px; }
+</style>
+<main>
+  <h1>Half-Step Ruler Explorer</h1>
+  <p>Each square is one ordered pair. Read the first item by row and the second by column, starting from the top left. Dashed squares mark repeated items.</p>
+  <label for="items">Number of items <output id="n" for="items">4</output></label><br>
+  <input id="items" type="range" min="1" max="12" value="4">
+  <fieldset>
+    <legend>Which pairs count?</legend>
+    <label><input type="radio" name="mode" value="distinct" checked> Unordered, distinct items</label>
+    <label><input type="radio" name="mode" value="inclusive"> Unordered, repetition allowed</label>
+    <label><input type="radio" name="mode" value="ordered"> Ordered, repetition allowed</label>
+  </fieldset>
+  <p id="summary" role="status"></p>
+  <div id="ruler-label"></div>
+  <div id="ruler" aria-hidden="true"><strong id="marker">▼</strong><span>0</span><span>4</span><span>8</span><span>12</span></div>
+  <div id="grid" aria-hidden="true"></div>
+  <noscript>Enable JavaScript to use the interactive ruler.</noscript>
+</main>
+<script>
+  const items = document.querySelector('#items');
+  const grid = document.querySelector('#grid');
+  const summary = document.querySelector('#summary');
+  const marker = document.querySelector('#marker');
+  const ruler = document.querySelector('#ruler');
+  const rulerLabel = document.querySelector('#ruler-label');
+
+  function render() {
+    const n = Number(items.value);
+    const mode = document.querySelector('input[name=mode]:checked').value;
+    const ordered = mode === 'ordered';
+    const inclusive = mode === 'inclusive';
+    const coordinate = (n + (inclusive ? 1 : -1)) / 2;
+    const count = ordered ? n * n : n * coordinate;
+    document.querySelector('#n').value = n;
+    summary.textContent = ordered
+      ? n + ' × ' + n + ' = ' + count + ' pairs. Every square counts.'
+      : n + ' × ' + coordinate + ' = ' + count + ' pairs. ' +
+        (inclusive ? 'The upper triangle and diagonal count.' : 'Only the strict upper triangle counts.');
+    ruler.hidden = ordered;
+    rulerLabel.textContent = ordered ? '' : 'Half-step coordinate: ' + coordinate;
+    marker.style.left = (100 * coordinate / 12) + '%';
+    grid.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+    const cells = document.createDocumentFragment();
+    for (let row = 0; row < n; row += 1) {
+      for (let column = 0; column < n; column += 1) {
+        const cell = document.createElement('span');
+        cell.classList.toggle('counted', ordered || row < column || (inclusive && row === column));
+        cell.classList.toggle('diagonal', row === column);
+        cells.append(cell);
+      }
+    }
+    grid.replaceChildren(cells);
+  }
+
+  items.addEventListener('input', render);
+  document.querySelectorAll('input[name=mode]').forEach(input => input.addEventListener('change', render));
+  render();
+</script>
+</html>
