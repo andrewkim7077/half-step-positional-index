@@ -1,29 +1,41 @@
 # The Half-Step Positional Index
 
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934226.svg)](https://doi.org/10.5281/zenodo.24934226)
+
 
 **Author:** Andrew Ngao Kimenye (Independent Researcher, Kenya)  
 **License:** CC BY 4.0 (papers and teaching materials) / MIT (Python code)
 
+
 ## Overview
 
-The Half-Step Positional Index presents a teaching framework for the standard formula for counting unordered pairs. The half-step ruler assigns each positive integer $x$ a coordinate $P(x) = (x-1)/2$. Its marks start at $0$ for $x=1$ and increase by $0.5$ for each subsequent integer.
+
+The Half-Step Positional Index is a zero-indexed coordinate framework for evaluating pairwise combinations and shifted triangular numbers. It expresses the standard unordered pair count as the product of the input and its half-step coordinate. The half-step ruler assigns each positive integer $x$ a coordinate $P(x) = (x-1)/2$. Its marks start at $0$ for $x=1$ and increase by $0.5$ for each subsequent integer.
+
 
 $$
 \binom{x}{2} = xP(x) = \frac{x(x-1)}{2} = T_{x-1},
 $$
 
+
 where $T_{x-1}$ is the sum of the integers from $1$ through $x-1$. For example, $x=6$ maps to $P(6)=2.5$, so six people can form $6 \times 2.5 = 15$ distinct pairs.
 
-The project uses this ruler to teach the relationship between pair counts and triangular numbers, illustrate how parity determines which factor to halve, and support mental calculation. The addendum extends the coordinate notation to higher-order combinations and inclusive triangular sums.
+
+The framework applies wherever distinct unordered pairs are counted, such as when enumerating pairwise comparisons or counting possible edges in an undirected network. The formulation makes the role of parity explicit for mental calculation and fixed-width integer arithmetic. The half-step ruler also provides a visual representation for instruction. The addendum extends the coordinate notation to higher-order combinations and inclusive triangular sums.
+
 
 ## Fixed-width integer arithmetic
 
+
 One of the consecutive integers $x$ and $x-1$ is even. Divide that factor by two before multiplying. For a positive input representable in the chosen integer type, this avoids intermediate overflow when the final pair count fits in that type.
+
 
 For example, with signed 32-bit integers and $x=65{,}536$, the direct product $65{,}536 \times 65{,}535 = 4{,}294{,}901{,}760$ exceeds the maximum value of $2{,}147{,}483{,}647$. Halving the even factor first gives $32{,}768 \times 65{,}535 = 2{,}147{,}450{,}880$, which fits. If the final count exceeds the type's range, use a wider integer type or checked arithmetic. Python's built-in integers support arbitrary precision.
 
+
 ## Repository contents
+
 
 - [Theory paper](theory-half-step-positional-index-v4.pdf) — Mathematical framework, proofs, and originality statement.
 - [Practice paper](practice-half-step-positional-index-v4.pdf) — Mental arithmetic methods, ruler-based teaching, and fixed-width arithmetic.
@@ -35,18 +47,3 @@ For example, with signed 32-bit integers and $x=65{,}536$, the direct product $6
 - [Archive metadata and filing checklist](metadata-zenodo-kecobo-v2.txt)
 - [License](LICENSE.txt)
 - [Publishing guide](PUBLISHING-GUIDE.md)
-
-## Quick start (Python)
-
-```sh
-python3 positional_index.py
-python3 -m unittest test_positional_index.py
-```
-
-## Citation
-
-Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version v1.0.0). Zenodo. [10.5281/zenodo.24934226](https://doi.org/10.5281/zenodo.24934226).
-
-## Contact and academic correspondence
-
-For academic inquiries, peer feedback, collaboration, or scholarship correspondence, email [Andrew Ngao Kimenye](mailto:andrew.kim7077@gmail.com) or open a [GitHub issue](https://github.com/andrewkim7077/half-step-positional-index/issues).
