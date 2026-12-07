@@ -1,5 +1,7 @@
 # The Half-Step Positional Index
 
+[![DOI](https://zenodo.org)](https://doi.org)
+
 **Author:** ANDREW NGAO KIMENYE (Independent Researcher — Kenya)  
 **License:** CC BY 4.0 (Papers & Pedagogical Materials) / MIT (Python Code)
 
@@ -29,4 +31,6 @@ python3 -m unittest test_positional_index.py
 ```
 
 ## Citation
-> Kimenye, Andrew Ngao. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions*. Independent Research Archive, Kenya.
+>Kimenye, Andrew Ngao. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (v1.0.0). Zenodo. https://doi.org
+
+
