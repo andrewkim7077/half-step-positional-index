@@ -26,7 +26,7 @@ The project’s independent contribution is a framework that combines zero-index
 1. **Half-step coordinate.** The notation $P(x)=(x-1)/2$ gives the arithmetic mean of the positions from $0$ through $x-1$. Multiplying the midpoint by the number of positions recovers their sum, so $xP(x)=T_{x-1}=\binom{x}{2}$. This ties together the number line, triangular sums, and unordered pair counting.
 2. **Half-step ruler.** The ruler starts at $P(1)=0$ and advances by $0.5$ for each additional item. Odd item counts give integer coordinates, and even item counts give half-integers. Learners can find the midpoint, multiply by the item count, and check the result on the [interactive grid](ruler.html).
 3. **Parity-first arithmetic.** The project uses the coordinate formulation to explain the established practice of halving the even factor before multiplication. For nonnegative inputs, the resulting product is the exact pair count. A range check detects when that count cannot be represented. For signed 32-bit integers, $x=65{,}536$ is the largest input whose pair count fits, at $2{,}147{,}450{,}880$. [C99 benchmark and boundary checks](pair_count_benchmark.c)
-4. **Reproducible teaching and verification materials.** The [theory paper](theory-half-step-positional-index-v4.pdf), [worksheets](worksheet-half-step-ruler-v2.pdf), [instructor guide](INSTRUCTOR-GUIDE.md), and [classroom study kit](CLASSROOM-STUDY.md) support instruction and evaluation. The [exact-rational Python reference](positional_index.py), [unit tests](test_positional_index.py), and C99 benchmark make the computational examples reproducible.
+4. **Reproducible teaching and verification materials.** The [theory paper](theory-half-step-positional-index-v4.1.pdf), [worksheets](worksheet-half-step-ruler-v2.pdf), [instructor guide](INSTRUCTOR-GUIDE.md), and [classroom study kit](CLASSROOM-STUDY.md) support instruction and evaluation. The [exact-rational Python reference](positional_index.py), [unit tests](test_positional_index.py), and C99 benchmark make the computational examples reproducible.
 
 ## Educational value
 
@@ -96,7 +96,7 @@ assert condensed_pair_index(5, 1, 2) == 4
 
 ## Repository contents
 
-- [Theory paper](theory-half-step-positional-index-v4.pdf) — Mathematical framework, proofs, and originality statement.
+- [Theory paper](theory-half-step-positional-index-v4.1.pdf) — Version 4.1, with the revised abstract and scope of originality. [Original version 4.0](theory-half-step-positional-index-v4.pdf).
 - [Practice paper](practice-half-step-positional-index-v4.pdf) — Mental arithmetic methods, ruler-based teaching, and fixed-width arithmetic.
 - [Higher-order addendum](addendum-higher-order-positional-index.pdf) — Higher-order combinations, tetrahedral numbers, and inclusive triangular sums.
 - [Classroom worksheet](worksheet-half-step-ruler-v2.pdf) — Printable exercises and instructor answer key.
