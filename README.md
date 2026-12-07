@@ -21,16 +21,19 @@ The framework applies wherever distinct unordered pairs are counted, such as whe
 
 The project contributes the half-step coordinate presentation, a visual ruler, worked examples, and accompanying software and teaching materials. The underlying pair-count identity and triangular-number sum are classical. The coordinate is the average of the zero-based positions from 0 through one less than the input. Multiplying this average by the number of positions recovers their sum. For the standard results, see [NIST DLMF §26.3](https://dlmf.nist.gov/26.3) and [MathWorld's Triangular Number entry](https://mathworld.wolfram.com/TriangularNumber.html).
 
-## Applications
+## Educational value
 
-For $x$ items, $xP(x)$ counts candidate pairs when each pair is counted once and self-pairs are excluded. This gives an exact count for the complete set and an upper bound for the number of distinct pairs remaining after filtering. The examples illustrate workload sizing. Model quality, aircraft separation, and spacecraft link feasibility require their own analyses.
+The half-step ruler adds a visual and numerical representation to existing combinatorics materials. Learners can count distinct pairs directly, check the result against a triangular sum, and use the ruler to see why both methods agree. With eight objects, the ruler gives $P(8)=3.5$, so there are 28 pairs. Learners can verify the result by adding the seven successive pair counts from 1 through 7. The [practice paper](practice-half-step-positional-index-v4.pdf), [worksheet and answer key](worksheet-half-step-ruler-v2.pdf), and [presentation slides](presentation-half-step-positional-index.pptx) support classroom instruction, self-study, and mental arithmetic practice.
+
+## Established uses of pair counting
+
+For $x$ items, $xP(x)$ counts candidate pairs when each pair is counted once and self-pairs are excluded. This gives an exact count for the complete set and an upper bound for the number of distinct pairs remaining after filtering. The examples below show how established combinatorics and complete-graph counting apply to existing computing and industry workflows. The numbers are worked examples. Model quality, aircraft separation, and spacecraft link feasibility depend on domain-specific analyses.
 
 - **Combinatorics.** Count unordered selections of two items or the edges of a complete graph. A complete graph with 12 vertices has $12P(12)=66$ edges.
-- **Computation.** Compute the size of a pairwise workload or a packed triangular array. For 500 items, storing one result per unordered pair requires 124,750 entries. The fixed-width arithmetic example below shows how to compute the count without overflowing an intermediate product when the result fits.
-- **Education.** Use the half-step ruler to connect pair counting with triangular numbers and mental arithmetic. With eight objects, the ruler gives $P(8)=3.5$, so the 28 pairs can be checked by adding $1+2+\cdots+7$.
-- **AI models.** When evaluating model embeddings with a symmetric similarity measure, the count gives the number of unique all-pairs comparisons. For 1,000 embeddings, that is 499,500 comparisons.
-- **Aviation.** For aircraft within a defined sector and time window, the count gives the number of candidate pairs for conflict screening. For 30 aircraft, there are 435 pairs before applying trajectory and separation criteria.
-- **Space exploration.** For a satellite constellation or a multi-spacecraft mission, the count gives the maximum number of potential bidirectional links. For 24 spacecraft, there are 276 candidate links before applying line-of-sight, range, and scheduling constraints.
+- **Computation.** Compute the size of a pairwise workload or a packed triangular array. For 500 items, storing one result per unordered pair requires 124,750 entries. [SciPy’s pairwise distance routine](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html) is a concrete example of this condensed storage pattern. The fixed-width arithmetic example below shows how to compute the count without overflowing an intermediate product when the result fits.
+- **AI models.** When evaluating model embeddings with a symmetric similarity measure, the count gives the number of unique all-pairs comparisons. For 1,000 embeddings, that is 499,500 comparisons. This is the same counting pattern used when computing symmetric pairwise distances, such as cosine distance between vectors.
+- **Aviation.** For aircraft within a defined sector and time window, the count gives the number of candidate pairs for conflict screening. For 30 aircraft, there are 435 pairs before applying trajectory and separation criteria. [NASA’s conflict-detection research](https://ntrs.nasa.gov/citations/20200000495) explicitly describes this candidate-pair count for a ground-based system.
+- **Space exploration.** For a satellite constellation or a multi-spacecraft mission, the count gives the maximum number of potential bidirectional links. For 24 spacecraft, there are 276 candidate links before applying line-of-sight, range, and scheduling constraints. [NASA’s mission design tools](https://www.nasa.gov/smallsat-institute/space-mission-design-tools/) include tools for determining when inter-satellite link opportunities are available.
 
 ## Fixed-width integer arithmetic
 
