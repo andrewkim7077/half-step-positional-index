@@ -26,23 +26,23 @@ The project’s independent contribution is a framework that combines zero-index
 1. **Half-step coordinate.** The notation $P(x)=(x-1)/2$ gives the arithmetic mean of the positions from $0$ through $x-1$. Multiplying the midpoint by the number of positions recovers their sum, so $xP(x)=T_{x-1}=\binom{x}{2}$. This ties together the number line, triangular sums, and unordered pair counting.
 2. **Half-step ruler.** The ruler starts at $P(1)=0$ and advances by $0.5$ for each additional item. Odd item counts give integer coordinates, and even item counts give half-integers. Learners can find the midpoint, multiply by the item count, and check the result on the [interactive grid](ruler.html).
 3. **Parity-first arithmetic.** The project uses the coordinate formulation to explain the established practice of halving the even factor before multiplication. For nonnegative inputs, the resulting product is the exact pair count. A range check detects when that count cannot be represented. For signed 32-bit integers, $x=65{,}536$ is the largest input whose pair count fits, at $2{,}147{,}450{,}880$. [C99 benchmark and boundary checks](pair_count_benchmark.c)
-4. **Reproducible teaching and verification materials.** The [theory paper](theory-half-step-positional-index-v4.1.pdf), [worksheets](worksheet-half-step-ruler-v2.pdf), [instructor guide](INSTRUCTOR-GUIDE.md), and [classroom study kit](CLASSROOM-STUDY.md) support instruction and evaluation. The [exact-rational Python reference](positional_index.py), [unit tests](test_positional_index.py), and C99 benchmark make the computational examples reproducible.
+4. **Reproducible teaching and verification materials.** The [theory paper](theory-half-step-positional-index-v4.1.pdf), [worksheets](worksheet-half-step-ruler-v2.pdf), [instructor guide](INSTRUCTOR-GUIDE.md), and [practical study kit](CLASSROOM-STUDY.md) support higher education mathematics practicals for computer science and engineering. The [exact-rational Python reference](positional_index.py), [unit tests](test_positional_index.py), and C99 benchmark make the computational examples reproducible.
 
 ## Educational value
 
-The half-step ruler adds a visual and numerical representation to existing combinatorics materials. Learners can count distinct pairs directly, check the result against a triangular sum, and use the ruler to see why both methods agree. With eight objects, the ruler gives $P(8)=3.5$, so there are 28 pairs. Learners can verify the result by adding the seven successive pair counts from 1 through 7. The [practice paper](practice-half-step-positional-index-v4.pdf), [worksheet and answer key](worksheet-half-step-ruler-v2.pdf), and [presentation slides](presentation-half-step-positional-index.pptx) support classroom instruction, self-study, and mental arithmetic practice.
+The half-step ruler adds a visual and numerical representation to existing combinatorics materials. Learners can count distinct pairs directly, check the result against a triangular sum, and use the ruler to see why both methods agree. With eight objects, the ruler gives $P(8)=3.5$, so there are 28 pairs. Learners can verify the result by adding the seven successive pair counts from 1 through 7. The [practice paper](practice-half-step-positional-index-v4.pdf), [worksheet and answer key](worksheet-half-step-ruler-v2.pdf), and [presentation slides](presentation-half-step-positional-index.pptx) support higher education mathematics practicals for computer science and engineering, self-study, and mental arithmetic practice.
 
 ### Three ways to use the framework
 
-- **Practice mental arithmetic.** Find the middle index and multiply by the item count. In a single round-robin with nine teams, the indices run from 0 through 8, their midpoint is 4, and the tournament has 36 matches. The classroom study kit supports testing whether this presentation improves speed or accuracy.
+- **Practice mental arithmetic.** Find the middle index and multiply by the item count. In a single round-robin with nine teams, the indices run from 0 through 8, their midpoint is 4, and the tournament has 36 matches. The practical study kit supports testing whether this presentation improves speed or accuracy.
 - **Connect mathematics and programming.** Labeling items from 0 through $x-1$ gives the same zero-based positions used in many programming contexts. The ruler shows their average, and the grid shows how each row contributes to the count.
 - **Explain fixed-width overflow.** The C example shows why dividing the even factor before multiplying matters when the final pair count fits but the original product does not. In C, signed overflow is undefined behavior. In Java, ordinary signed `int` arithmetic wraps.
 
-### Classroom resources
+### Resources for higher education mathematics practicals
 
 - [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Move the slider from 1 to 15 to see labeled half-step marks, the position sum, and the corresponding grid. Compare the strict upper triangle, the triangle including the diagonal, and the full grid.
-- [Instructor guide](INSTRUCTOR-GUIDE.md). Work through common counting misconceptions and find classroom activities for probability and introductory programming.
-- [Classroom study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
+- [Instructor guide](INSTRUCTOR-GUIDE.md). Work through common counting misconceptions and find practical activities for probability and programming in computer science and engineering courses.
+- [Practical study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
 
 ### Extensions of the notation
 
@@ -97,7 +97,7 @@ assert condensed_index_to_pair(4, 5) == (1, 2)
 
 ## Research directions
 
-- **Learning outcomes.** Start with the [classroom comparison kit](CLASSROOM-STUDY.md) and report learner accuracy, completion time, and common errors.
+- **Learning outcomes.** Start with the [practical comparison kit](CLASSROOM-STUDY.md) and report learner accuracy, completion time, and common errors.
 - **Higher-order computation.** Evaluate a checked fixed-width algorithm for general binomial coefficients. A useful comparison would include a proof of correctness and benchmarks against an established multiplicative method, with cases near the representable limits.
 - **Applied evaluation.** In a specific workflow, report the candidate count, the count after filtering, and the cost of the screening or comparison stage. This would show how well the pair count predicts actual workload.
 
@@ -106,7 +106,7 @@ assert condensed_index_to_pair(4, 5) == (1, 2)
 - [Theory paper](theory-half-step-positional-index-v4.1.pdf) — Version 4.1, with the revised abstract and scope of originality. [Original version 4.0](theory-half-step-positional-index-v4.pdf).
 - [Practice paper](practice-half-step-positional-index-v4.pdf) — Mental arithmetic methods, ruler-based teaching, and fixed-width arithmetic.
 - [Higher-order addendum](addendum-higher-order-positional-index.pdf) — Higher-order combinations, tetrahedral numbers, and inclusive triangular sums.
-- [Classroom worksheet](worksheet-half-step-ruler-v2.pdf) — Printable exercises and instructor answer key.
+- [Practical worksheet](worksheet-half-step-ruler-v2.pdf) — Printable exercises and instructor answer key.
 - [Presentation](presentation-half-step-positional-index.pptx) — Slides for workshops and academic talks.
 - [Python implementation](positional_index.py) — Exact rational arithmetic with no external dependencies.
 - [Python tests](test_positional_index.py) — Tests for parity, large integers, and extensions.

@@ -1,4 +1,4 @@
-"""Summarize the classroom comparison quiz from a CSV of anonymous responses."""
+"""Summarize the practical comparison quiz from a CSV of anonymous responses."""
 
 import argparse
 from collections import Counter
