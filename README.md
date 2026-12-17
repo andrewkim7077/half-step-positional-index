@@ -43,6 +43,8 @@ The half-step ruler adds a visual and numerical representation to existing combi
 - [Interactive ruler](ruler.html). Download the self-contained HTML and open it in a browser. Move the slider from 1 to 15 to see labeled half-step marks, the position sum, and the corresponding grid. Compare the strict upper triangle, the triangle including the diagonal, and the full grid.
 - [Instructor guide](INSTRUCTOR-GUIDE.md). Work through common counting misconceptions and find practical activities for probability and programming in computer science and engineering courses.
 - [Practical study kit](CLASSROOM-STUDY.md). Compare the standard formulas and the half-step ruler with a shared quiz, [synthetic sample data](study-example.csv), and a [Python grader](grade_study.py).
+- [Educational psychology framework](educational-psychology-half-step-positional-index-v2.1.pdf). Version 2.1 relates the ruler to cognitive load theory, concreteness fading, and spatial number sense, and states three testable hypotheses for the practical study kit.
+- [Error classifier](error_taxonomy.py). Sort wrong answers into order confusion, repetition confusion, off-by-one item counts, and parity rounding, and report Hedges' g for score and time.
 
 ### Extensions of the notation
 
@@ -97,7 +99,7 @@ assert condensed_index_to_pair(4, 5) == (1, 2)
 
 ## Research directions
 
-- **Learning outcomes.** Start with the [practical comparison kit](CLASSROOM-STUDY.md) and report learner accuracy, completion time, and common errors.
+- **Learning outcomes.** Start with the [practical comparison kit](CLASSROOM-STUDY.md) and report learner accuracy, completion time, and common errors. The [educational psychology framework](educational-psychology-half-step-positional-index-v2.1.pdf) lists the hypotheses to test, and the [error classifier](error_taxonomy.py) tallies off-by-one, parity, order, and repetition errors. Include a delayed post-test to study retention.
 - **Higher-order computation.** Evaluate a checked fixed-width algorithm for general binomial coefficients. A useful comparison would include a proof of correctness and benchmarks against an established multiplicative method, with cases near the representable limits.
 - **Applied evaluation.** In a specific workflow, report the candidate count, the count after filtering, and the cost of the screening or comparison stage. This would show how well the pair count predicts actual workload.
 
@@ -107,9 +109,11 @@ assert condensed_index_to_pair(4, 5) == (1, 2)
 - [Practice paper](practice-half-step-positional-index-v4.pdf) — Mental arithmetic methods, ruler-based teaching, and fixed-width arithmetic.
 - [Higher-order addendum](addendum-higher-order-positional-index.pdf) — Higher-order combinations, tetrahedral numbers, and inclusive triangular sums.
 - [Practical worksheet](worksheet-half-step-ruler-v2.pdf) — Printable exercises and instructor answer key.
+- [Educational psychology framework](educational-psychology-half-step-positional-index-v2.1.pdf) — Version 2.1, with testable hypotheses, an error taxonomy, code examples, and references. [Original version 2.0](educational-psychology-half-step-positional-index-v2.pdf).
 - [Presentation](presentation-half-step-positional-index.pptx) — Slides for workshops and academic talks.
 - [Python implementation](positional_index.py) — Exact rational arithmetic with no external dependencies.
 - [Python tests](test_positional_index.py) — Tests for parity, large integers, and extensions.
+- [Error classifier](error_taxonomy.py) and [tests](test_error_taxonomy.py) — Diagnostic error categories and effect sizes for the practical study.
 - [Archive metadata and filing checklist](metadata-zenodo-kecobo-v2.txt)
 - [License](LICENSE.txt)
 - [Publishing guide](PUBLISHING-GUIDE.md)
@@ -118,7 +122,7 @@ assert condensed_index_to_pair(4, 5) == (1, 2)
 
 ```sh
 python3 positional_index.py
-python3 -m unittest test_positional_index.py
+python3 -m unittest test_positional_index.py test_error_taxonomy.py
 ```
 
 ## Citation
