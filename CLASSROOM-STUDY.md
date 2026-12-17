@@ -26,4 +26,10 @@ Copy [study-example.csv](study-example.csv) and replace its synthetic rows with 
 python3 grade_study.py study-example.csv
 ```
 
+To sort wrong answers into error categories and report Hedges' g for score and time, run:
+
+```sh
+python3 error_taxonomy.py study-example.csv
+```
+
 The grader reports descriptive summaries. Differences from a small or non-randomized pilot can reflect group composition or instruction as well as the teaching method.
