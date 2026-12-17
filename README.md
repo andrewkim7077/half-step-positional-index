@@ -127,7 +127,7 @@ python3 -m unittest test_positional_index.py test_error_taxonomy.py
 
 ## Citation
 
-Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version 1.1.0). Zenodo. [10.5281/zenodo.24943293](https://doi.org/10.5281/zenodo.24943293).
+Kimenye, A. N. (2026). *The Half-Step Positional Index: A Zero-Indexed Coordinate Framework for Pairwise Combinations, Triangular Series, and Higher-Order Extensions* (Version 1.2.0). Zenodo. [10.5281/zenodo.25344426](https://doi.org/10.5281/zenodo.25344426).
 
 Use the [project DOI](https://doi.org/10.5281/zenodo.24934225) to find all versions. The [v1.0.0 archive](https://doi.org/10.5281/zenodo.24934226) remains separately citable.
 
